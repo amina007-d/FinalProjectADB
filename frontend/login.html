@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>ADB Store — Login</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+  <!-- Static header to prevent layout shift on first paint -->
+  <div class="header">
+    <div class="header-inner">
+      <a class="logo" href="/index.html">ADB<span>Store</span></a>
+
+      <div class="search-row" id="header-search-slot"></div>
+
+      <nav class="nav">
+        <a href="/index.html">Catalog</a>
+        <a href="/cart.html">Cart <span class="badge" data-cart-count>0</span></a>
+        <span class="muted">Guest</span>
+        <a class="pill" href="/login.html">Login</a>
+      </nav>
+    </div>
+  </div>
+  <div class="container auth-shell">
+    <div class="auth-hero">
+      <h1>Welcome back</h1>
+      <p>Sign in to manage your cart, pay for orders and view your profile.</p>
+      <div class="auth-badges">
+        <span class="status-pill">Fast checkout</span>
+        <span class="status-pill">Order history</span>
+        <span class="status-pill">Admin panel</span>
+      </div>
+    </div>
+
+    <div class="auth-panels">
+      <!-- Message area: always reserves space to avoid jumps -->
+      <div id="msg" class="alert err"></div>
+
+      <!-- Panels are stacked in one fixed-height slot -->
+      <div class="auth-stack">
+        <div id="loginPanel" class="panel auth-card">
+          <div class="section-title" style="margin-top:0">Sign in</div>
+          <form id="loginForm">
+            <div class="row">
+              <input id="email" class="input" placeholder="Email" autocomplete="email"/>
+            </div>
+            <div class="row">
+              <input id="password" class="input" type="password" placeholder="Password" autocomplete="current-password"/>
+            </div>
+            <div class="row">
+              <button class="btn" type="submit">Sign in</button>
+              <button class="btn secondary" type="button" id="goRegister">Create account</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="registerPanel" class="panel auth-card is-hidden">
+          <div class="section-title" style="margin-top:0">Create account</div>
+          <form id="registerForm">
+            <div class="row">
+              <input id="fullName" class="input" placeholder="Full name" autocomplete="name"/>
+            </div>
+            <div class="row">
+              <input id="regEmail" class="input" placeholder="Email" autocomplete="email"/>
+            </div>
+            <div class="row">
+              <input id="regPassword" class="input" type="password" placeholder="Password (min 6 chars)" autocomplete="new-password"/>
+            </div>
+            <div class="row">
+              <button class="btn" type="submit">Create account</button>
+              <button class="btn secondary" type="button" id="goLogin">Back to sign in</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">Tip: after login token is stored in localStorage.</div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    window.Auth.initLoginPage();
+  </script>
+</body>
+</html>

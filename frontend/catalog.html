@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Catalog</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container wide">
+  <div class="page-title">Catalog</div>
+
+  <div class="catalog-layout">
+    <aside class="panel sidebar">
+      <div class="side-title">Filters</div>
+
+      <div class="muted-small" style="margin-bottom:6px">Search</div>
+      <input id="search" class="input" placeholder="Search by product name...">
+
+      <div class="hr"></div>
+
+      <div class="muted-small" style="margin-bottom:6px">Category</div>
+      <select id="category" class="select" style="width:100%"></select>
+
+      <div class="hr"></div>
+
+      <div class="muted-small" style="margin-bottom:6px">Price</div>
+      <div class="row" style="margin-top:0">
+        <input id="priceMin" class="input" type="number" placeholder="From" min="0"/>
+        <input id="priceMax" class="input" type="number" placeholder="To" min="0"/>
+      </div>
+
+      <div class="hr"></div>
+
+      <button id="resetFilters" class="btn secondary" style="width:100%">Reset filters</button>
+    </aside>
+
+    <main>
+      <div class="topbar">
+        <div class="left">
+          <div class="chip-row" id="categoryChips"></div>
+        </div>
+        <div>
+          <select id="sort" class="select">
+            <option value="popular">Sort: Popular</option>
+            <option value="price_asc">Price: low → high</option>
+            <option value="price_desc">Price: high → low</option>
+            <option value="name_asc">Name: A → Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="msg" class="alert err" style="display:none"></div>
+
+      <!-- Product grid -->
+      <div id="grid" class="grid"></div>
+    </main>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/catalog.js"></script>
+<script>
+  window.addEventListener("DOMContentLoaded", () => window.Catalog.load());
+</script>
+
+<script src="js/catalog.js"></script>
+<script>
+  window.addEventListener("DOMContentLoaded", ()=>{
+    window.Catalog.load();
+  });
+</script>
+
+</body>
+</html>

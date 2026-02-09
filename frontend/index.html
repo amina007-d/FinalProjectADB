@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ADB Store — Catalog</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<div class="container wide">
+  <h1 class="page-title">Catalog</h1>
+
+  <div class="catalog-layout">
+    <aside class="panel sidebar">
+      <div class="side-title">Filters</div>
+
+      <div class="filter-group">
+        <label class="label">Search</label>
+        <input id="searchInput" class="input" placeholder="Search products..." />
+      </div>
+
+      <div class="filter-group">
+        <label class="label">Category</label>
+        <select id="categoryFilter" class="select"></select>
+      </div>
+
+      <div class="filter-group">
+        <label class="label">Price</label>
+        <div class="row" style="margin-top:0">
+          <input id="priceMin" class="input" type="number" placeholder="Min" />
+          <input id="priceMax" class="input" type="number" placeholder="Max" />
+        </div>
+      </div>
+
+      <button id="resetFilters" class="btn secondary">Reset filters</button>
+
+      <div id="msg" class="alert err" style="display:none"></div>
+    </aside>
+
+    <main>
+      <div class="topbar">
+        <div class="left">
+          <div id="categoryChips" class="chip-row"></div>
+        </div>
+
+        <div class="actions">
+          <select id="sort" class="select">
+            <option value="">Default</option>
+            <option value="price_asc">Price ↑</option>
+            <option value="price_desc">Price ↓</option>
+            <option value="name_asc">Name A→Z</option>
+            <option value="name_desc">Name Z→A</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="products" class="grid"></div>
+      <div class="footer">ADB Store • simple frontend (no modules)</div>
+    </main>
+  </div>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/catalog.js"></script>
+<script>
+  window.addEventListener("DOMContentLoaded", () => window.Catalog.load());
+</script>
+
+</body>
+</html>

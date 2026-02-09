@@ -1,0 +1,44 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>ADB Store - Register</title>
+      <link rel="stylesheet" href="css/style.css" />
+    </head>
+    <body class="register-page">
+      <div id="app-header"></div>
+      <main class="container">
+        <div class="register-shell">
+          <div class="panel auth-card register-card">
+            <div id="message" class="register-msg"></div>
+            <div class="section-title" style="margin-top:0">Create account</div>
+            <div class="muted" style="margin:-6px 0 12px">Create your profile to manage orders and checkout faster.</div>
+
+            <form id="register-form" class="register-form">
+              <label class="muted">Full name</label>
+              <input class="input" name="fullName" placeholder="Your name" autocomplete="name" />
+
+              <label class="muted" style="margin-top:10px;display:block;">Email</label>
+              <input class="input" name="email" type="email" placeholder="you@example.com" autocomplete="email" />
+
+              <label class="muted" style="margin-top:10px;display:block;">Password</label>
+              <input class="input" name="password" type="password" placeholder="Min 6 characters" autocomplete="new-password" />
+
+              <div class="row" style="margin-top:14px">
+                <button class="btn" type="submit">Create account</button>
+                <a class="btn secondary" href="login.html">Back to sign in</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+
+<script src="js/registerPage.js"></script>
+      <div class="footer">ADB Store</div>
+
+      <script src="js/storage.js"></script>
+      <script src="js/apiClient.js"></script>
+      <script src="js/ui.js"></script>
+    </body>
+    </html>

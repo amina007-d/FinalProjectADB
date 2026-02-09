@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>ADB Store — Admin</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+  <div class="container">
+    <div class="section-title">Admin</div>
+    <div id="msg" class="alert err" style="display:none"></div>
+
+    <div class="panel">
+      <div class="section-title" style="margin-top:0">Products</div>
+      <div class="muted">Admin endpoints require JWT with role <b>admin</b>.</div>
+      <div style="height:10px"></div>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th><th>Name</th><th>Price</th><th>Stock</th><th>Category</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="prodTbody"></tbody>
+      </table>
+    </div>
+
+    <div style="height:14px"></div>
+
+    <div class="grid">
+      <div class="panel" style="grid-column: span 6">
+        <div class="section-title" style="margin-top:0">Create product</div>
+        <form id="createForm">
+          <div class="row"><input id="cName" class="input" placeholder="name" required></div>
+          <div class="row"><input id="cPrice" class="input" type="number" step="0.01" placeholder="price" required></div>
+          <div class="row"><input id="cStock" class="input" type="number" step="1" placeholder="stockQuantity" required></div>
+          <div class="row"><input id="cCategoryId" class="input" placeholder="categoryId (ObjectId)" required></div>
+          <div class="row"><button class="btn" type="submit">Create</button></div>
+        </form>
+        <div class="muted">CategoryId must exist in MongoDB.</div>
+      </div>
+
+      <div class="panel" id="editPanel" style="grid-column: span 6">
+        <div class="section-title" style="margin-top:0">Update product</div>
+        <form id="editForm">
+          <div class="row"><input id="editId" class="input" placeholder="product id to update" required></div>
+          <div class="row"><input id="eName" class="input" placeholder="new name (optional)"></div>
+          <div class="row"><input id="ePrice" class="input" type="number" step="0.01" placeholder="new price (optional)"></div>
+          <div class="row"><input id="eStock" class="input" type="number" step="1" placeholder="new stockQuantity (optional)"></div>
+          <div class="row"><input id="eCategoryId" class="input" placeholder="new categoryId (optional)"></div>
+          <div class="row"><button class="btn" type="submit">Update</button></div>
+        </form>
+      </div>
+    </div>
+
+    <div style="height:14px"></div>
+
+    <div class="grid">
+      <div class="panel" style="grid-column: span 6">
+        <div class="section-title" style="margin-top:0">Decrease stock</div>
+        <form id="stockForm">
+          <div class="row"><input id="sId" class="input" placeholder="product id" required></div>
+          <div class="row"><input id="sQty" class="input" type="number" min="1" step="1" placeholder="quantity to decrease" required></div>
+          <div class="row"><button class="btn" type="submit">Decrease</button></div>
+        </form>
+      </div>
+
+      <div class="panel" style="grid-column: span 6">
+        <div class="section-title" style="margin-top:0">Order operations</div>
+        <div class="row" style="margin-top:0">
+          <button class="btn" id="markPaidBtn">Mark all pending as paid</button>
+          <button class="btn danger" id="deleteCancelledBtn">Delete cancelled orders</button>
+        </div>
+        <div class="hr"></div>
+        <form id="statusForm">
+          <div class="row"><input id="oId" class="input" placeholder="order id" required></div>
+          <div class="row">
+            <select id="oStatus" class="select">
+              <option value="pending">pending</option>
+              <option value="paid">paid</option>
+              <option value="shipped">shipped</option>
+              <option value="cancelled">cancelled</option>
+            </select>
+            <button class="btn" type="submit">Update status</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div style="height:14px"></div>
+
+    <div class="panel">
+      <div class="section-title" style="margin-top:0">Stats</div>
+      <div class="row" style="margin-top:0">
+        <button class="btn secondary" id="statsBtn">Load top products</button>
+      </div>
+      <div id="statsOut" style="margin-top:10px"></div>
+      <div class="muted">Requires backend route <code>/stats/top-products</code> to be mounted in app.js.</div>
+    </div>
+
+    <div class="footer">Admin page uses only your project endpoints.</div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/admin.js"></script>
+  <script>
+    window.AdminPage.load();
+  </script>
+</body>
+</html>

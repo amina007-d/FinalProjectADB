@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>ADB Store — Cart</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+  <div class="container">
+    <div class="section-title">Cart</div>
+    <div id="msg" class="alert err" style="display:none"></div>
+
+    <div class="panel">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Product</th><th>Price</th><th>Qty</th><th>Sum</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+
+      <div class="hr"></div>
+
+      <div class="row" style="margin-top:0">
+        <div class="right"><b>Total:</b> <span id="total">$ 0.00</span></div>
+      </div>
+      <div class="row">
+        <button class="btn" id="checkoutBtn">Checkout (create order)</button>
+        <button class="btn secondary" id="clearBtn">Clear</button>
+        <a class="btn secondary" href="/index.html">Continue shopping</a>
+      </div>
+    </div>
+
+    <div class="footer">Checkout calls <code>/orders</code> with your cart items.</div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/cart.js"></script>
+  <script>
+    window.CartPage.load();
+  </script>
+</body>
+</html>
